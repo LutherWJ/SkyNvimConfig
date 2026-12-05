@@ -36,8 +36,6 @@ return {
 			mason_lspconfig.setup({
 				ensure_installed = {
 					"lua_ls",
-					"ts_ls",
-					"vue_ls",
 					"gopls",
 				},
 				automatic_enable = false,
@@ -100,23 +98,6 @@ return {
 								diagnostics = {
 									globals = { "vim" },
 								},
-							},
-						}
-					elseif config_name == "ts_ls" then
-						config.filetypes = { "javascript", "typescript", "vue" }
-						config.init_options = {
-							plugins = {
-								{
-									name = "@vue/typescript-plugin",
-									location = "/home/luther/.local/share/nvim/mason/packages/vue-language-server/node_modules/@vue/language-server/node_modules/@vue/typescript-plugin",
-									languages = { "javascript", "typescript", "vue" },
-								},
-							},
-						}
-					elseif config_name == "volar" then
-						config.init_options = {
-							typescript = {
-								tsdk = "/home/luther/.local/share/nvim/mason/packages/typescript-language-server/node_modules/typescript/lib",
 							},
 						}
 					end
